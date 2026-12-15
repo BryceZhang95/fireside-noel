@@ -145,10 +145,6 @@ svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-
   letter-spacing: .12em;
   text-shadow: 0 2px 6px #0009;
 }
-#hint, #hint span { display: flex; align-items: center; justify-content: center; gap: .62em; }
-#hint { gap: 1.4em; }
-#hint i { height: 1em; width: 1px; background: #fff8; }
-#hint svg { width: 1.4em; }
 button#reset { display: flex; width: auto; height: 40px; padding: 0 20px; gap: .6em; background: #2e100868; border-radius: 2em; margin-bottom: -8px; letter-spacing: .1em; }
 #reset svg { width: 18px; }
 .photo {

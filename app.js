@@ -240,7 +240,6 @@
     const changed = angle!==lastAngle || unit!==lastUnit;
     if(changed) {
       const moved=spinning || Math.abs(angle)>.075 || Math.abs(1-zoom)>.025;
-      $('hint').hidden=moved;
       $('reset').hidden=!moved;
       placePhotos(angle);
       lastAngle=angle;
