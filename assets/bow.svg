@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="95" viewBox="0 0 150 95">
+ <defs>
+  <linearGradient id="r" x1="0" y1="0" x2=".22" y2="1">
+   <stop stop-color="#850513"/><stop offset=".12" stop-color="#fe7164"/><stop offset=".3" stop-color="#e52327"/><stop offset=".6" stop-color="#a70816"/><stop offset=".87" stop-color="#f53326"/><stop offset="1" stop-color="#840012"/>
+  </linearGradient>
+  <linearGradient id="k"><stop stop-color="#700307"/><stop offset=".25" stop-color="#dc1019"/><stop offset=".45" stop-color="#fd5843"/><stop offset=".75" stop-color="#bc0913"/><stop offset="1" stop-color="#5d0305"/></linearGradient>
+  <g id="loop">
+   <path d="M74 31C58 48 49 71 24 69L33 81 26 93C61 85 57 67 78 39Z" fill="url(#r)" stroke="#ffb653" stroke-width="2"/>
+   <path d="M72 30Q36 -5 20 4C10 8 -1 48 10 54Q25 65 72 41Z" fill="url(#r)" stroke="#ffb653" stroke-width="2"/>
+   <path d="M65 38Q31 23 12 43Q9 55 26 52Q49 47 65 38Z" fill="#690417"/>
+   <path d="M61 35Q28 21 11 44" fill="none" stroke="#ff6054" stroke-width="3"/>
+  </g>
+ </defs>
+ <use href="#loop"/><use href="#loop" transform="translate(150 0) scale(-1 1)"/>
+ <rect x="63" y="22" width="24" height="29" rx="7" fill="url(#k)" stroke="#fb9a41" stroke-width="2"/>
+</svg>
