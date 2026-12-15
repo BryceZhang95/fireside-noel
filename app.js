@@ -5,7 +5,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v,lo,hi) => Math.max(lo, Math.min(hi,v));
   const wrap = v => Math.atan2(Math.sin(v),Math.cos(v));
-  const file = i => 'img/memory-' + String(i+1).padStart(2,'0') + '.webp';
+  const file = (i, preview=false) =>
+    (preview ? 'img/preview/' : 'img/')+'memory-'+String(i+1).padStart(2,'0')+'.webp';
   const pitch = .105;
   let width, height, unit, center, axis, ratio, portrait, lastFrame=0, elapsed=0;
   let lastAngle, lastUnit;
@@ -41,7 +42,7 @@
     const frame = document.createElement('span');
     frame.className='print';
     const im = new Image();
-    im.src = file(i);
+    im.src = file(i,true);
     im.alt = alt;
     im.draggable = false;
     const bow = document.createElement('span');
@@ -78,8 +79,14 @@
   let current=0, swipeStart;
   function showPhoto(index) {
     current = (index + photos.length) % photos.length;
-    const src = file(current);
-    original.src=src;
+    // Keep the cached thumbnail visible until the full photo has decoded.
+    const selected = current;
+    original.src=file(selected,true);
+    const fullPhoto=new Image();
+    fullPhoto.src=file(selected);
+    fullPhoto.decode().then(()=>{
+      if(viewer.open && current===selected) original.src=fullPhoto.src;
+    }).catch(()=>{ /* The preview remains usable on a slow or interrupted connection. */ });
     original.alt=layout[current][3];
     viewer.querySelector('figcaption').textContent=String(current+1).padStart(2,'0')+'  /  '+String(photos.length).padStart(2,'0');
     if(!viewer.open) {
